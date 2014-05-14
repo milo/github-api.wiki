@@ -1,0 +1,2 @@
+- add helpers for [pagination](https://developer.github.com/v3/#pagination)
+- add mehod to set [key/secret](https://developer.github.com/v3/#authentication) autentication choice
