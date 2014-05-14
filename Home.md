@@ -1,4 +1,3 @@
-# Github API easy access
 This library helps you to access Github API. It is quite low-level library. All data are returned in the same raw form as Github describes them at [documentation page](https://developer.github.com/v3/). None envelope classes.
 
 So what the library does? It helps you to:
