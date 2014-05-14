@@ -38,11 +38,11 @@ $client = new Milo\Github\Http\CachedClient($cache);
 # Or specify wrapped client explicitly
 $cache = new Milo\Github\Storages\FileCache('/tmp');
 $realClient = new Milo\Github\Http\StreamClient;
-$client = new Milo\Github\Http\CachedClient($cache, $client);
+$client = new Milo\Github\Http\CachedClient($cache, $realClient);
 ```
 
 # Debugging
-Client interfaces has `onRequest()` and `onResponse()` methods just for debugging purpose.
+Client interface has `onRequest()` and `onResponse()` methods just for debugging purpose.
 ```php
 $client->onRequest(function(Milo\Github\Http\Request $request) {
     var_dump($request);
