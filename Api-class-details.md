@@ -40,7 +40,8 @@ $gist = [
 $response = $api->post('/gists', $gists);
 
 # But
-$response = $api->post('/gists', json_encode($gists), [], ['Content-Type' => 'application/json']);
+$json = json_encode($gists);
+$response = $api->post('/gists', $json, [], ['Content-Type' => 'application/json']);
 ```
 
 # Response content decoding
