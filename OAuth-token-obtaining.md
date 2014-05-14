@@ -1,5 +1,3 @@
-# OAuth token obtaining
-
 Sending an OAuth token withing request is one of the authentication ways. Class [Milo\Github\OAuth\Login](https://github.com/milo/github-api/blob/master/src/Github/OAuth/Login.php) helps you to obtain the token.
 
 Workflow to obtain the token in a short:
