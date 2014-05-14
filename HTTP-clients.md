@@ -1,4 +1,3 @@
-# HTTP clients
 This library brings you two (three) HTTP client implementations. [Milo\Github\Http\CurlClient](https://github.com/milo/github-api/blob/master/src/Github/Http/CurlClient.php) and [Milo\Github\Http\StreamClient](https://github.com/milo/github-api/blob/master/src/Github/Http/StreamClient.php). cURL client is used as default when cURL extension is loaded. If not, StreamClient is used.
 
 ## CurlClient
