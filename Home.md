@@ -27,4 +27,4 @@ $response = $api->post('/markdown', $data);
 $html = $api->decode($response);
 ```
 
-And that's actually all.
+And that's actually all. You can find details about library API on other wiki pages.
