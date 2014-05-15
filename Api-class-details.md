@@ -14,9 +14,7 @@ $client = $api->getClient();
 $request = $api->createRequest('GET', '/api/path', [], ['Content-Type' => '...'], '');
 
 # Make request object manually
-$response = $api->request(
-    new Milo\Github\Http\Request('GET', 'https://github.com/v3/api/path', [...])
-);
+$request = new Milo\Github\Http\Request('GET', 'https://github.com/v3/api/path', [...]);
 
 # Response body decoder (read below)
 $data = $api->decode($response);
