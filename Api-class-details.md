@@ -24,7 +24,7 @@ $data = $api->decode($response);
 ```
 
 # Encoding data to JSON
-If you pass array or object to `Api::get()`, `Api::post()` ... method as a content, method performs encoding to JSON and sets the `Content-Type` header for you. If you pass raw content as a string, it is up to you set proper header.
+If you pass array or object to `Api::patch()`, `Api::post()`, `Api::put() or `Api::createRequest()` methods as a content argument, method performs encoding to JSON and sets the `Content-Type` header for you. If you pass raw content as a string, it is up to you set proper header.
 ```php
 $gist = [
     'description' => 'API test',
