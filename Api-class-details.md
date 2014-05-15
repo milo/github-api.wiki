@@ -24,7 +24,7 @@ $data = $api->decode($response);
 ```
 
 # Encoding data to JSON
-If you pass array or object to `Api::patch()`, `Api::post()`, `Api::put() or `Api::createRequest()` methods as a content argument, method performs encoding to JSON and sets the `Content-Type` header for you. If you pass raw content as a string, it is up to you set proper header.
+If you pass an array or an object to `Api::patch()`, `Api::post()`, `Api::put()` or `Api::createRequest()` methods as a content argument, method performs encoding to JSON and sets the `Content-Type` header for you. If you pass raw content as a string, it is up to you set proper header.
 ```php
 $gist = [
     'description' => 'API test',
@@ -46,7 +46,18 @@ $response = $api->post('/gists', $json, [], ['Content-Type' => 'application/json
 ```
 
 # Response content decoding
-Method `Api::decode()` decodes the response. It checks response headers, if it is a JSON it performs a JSON decoding and it returns decoded structure. If it isn't JSON, it returns raw content (e.g. HTML).
+Method `Api::decode()` decodes the response. It checks response headers. If it is a JSON, it performs a JSON decoding and it returns decoded structure. If it isn't JSON, it returns raw content (e.g. HTML).
+
+By default, all responses with HTTP code lower than `300` are supposed as success and you get decoded content. But on code `>=300` you get one of `Milo\Github\ApiException` descendants. Read about [exceptions](https://github.com/milo/github-api/wiki/Exceptions).
+
+You may need to allow only one or two success codes. Use 2nd argument:
+```php
+# HTTP response codes <300 are OK, codes >= 300 implies to exception
+$api->decode($response);
+
+# Only HTTP response codes 200 and 201 are OK, exception for others
+$api->decode($response, [200, 201]);
+```
 
 # URL parameters substitution
 Github API documentation page uses URL path with parameters like `:repo` or `:owner`. You can use it. All parameters are poped from `$parameters` argument and replaced in URL. The rest is used in URL query.
