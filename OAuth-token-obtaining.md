@@ -1,6 +1,12 @@
-Sending an OAuth token withing request is one of the authentication ways. Class [Milo\Github\OAuth\Login](https://github.com/milo/github-api/blob/master/src/Github/OAuth/Login.php) helps you to obtain the token.
+Sending an OAuth token withing request is one of the authentication ways. If you need a small amount of tokens, you can create them manually at [Applications setting](https://github.com/settings/applications) page. Click to `Generate new token`, copy the token string and:
+```php
+$token = new Milo\Github\OAuth\Token('.s.e.c.r.e.t.');
+```
 
-Workflow to obtain the token in a short:
+Following chapter describes a token obtaining by [web flow](https://developer.github.com/v3/oauth/#web-application-flow).
+
+## Obtain token by web flow
+Class [Milo\Github\OAuth\Login](https://github.com/milo/github-api/blob/master/src/Github/OAuth/Login.php) helps you. Workflow to obtain the token in a short:
 
 1. you redirect user to Github web page
 2. user allows access for your application
@@ -13,6 +19,7 @@ Let's obtain the token. At first, register your application at Github web site:
 Account Settings
     -> Applications
         -> Developer applications
+            (Register new application)
 ```
 There you get a `$clientId` and `$clientSecret` which you will need. Read about [token scopes](https://developer.github.com/v3/oauth/#scopes) and let's code:
 
