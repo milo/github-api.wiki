@@ -41,7 +41,7 @@ $client = new Milo\Github\Http\CachedClient($cache, $realClient);
 ```
 
 # SSL certificates
-Both clients (`CurlClient` and `StreamClients`) do not check a peer CA certificate validity by default. To enable it, pass proper parameters by their constructors.
+Both clients (`CurlClient` and `StreamClient`) do not check a peer CA certificate validity by default. To enable it, pass proper parameters by their constructors.
 
 (Maybe they should check it by default, but I smell problems. @milo)
 
