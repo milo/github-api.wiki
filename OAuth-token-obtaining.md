@@ -1,4 +1,4 @@
-Sending an OAuth token withing request is one of the authentication ways. If you need a small amount of tokens, you can create them manually at [Applications setting](https://github.com/settings/applications) page. Click to `Generate new token`, copy the token string and:
+Sending an OAuth token withing a request is one of the authentication ways. If you need a small amount of tokens, you can create them manually at [Applications setting](https://github.com/settings/applications) page. Click to `Generate new token`, copy the token string and:
 ```php
 $token = new Milo\Github\OAuth\Token('.s.e.c.r.e.t.');
 ```
@@ -54,7 +54,7 @@ if ($login->hasToken()) {
 
 Example should be pretty straightforward but few notes:
 
-- `Login::askPermissions()` performs the HTTP redirection and dies. If you wish, pass a callback as 2nd arguments and make redirection by your own.
+- `Login::askPermissions()` performs the HTTP redirection and dies. If you wish, pass a callback as 2nd arguments and make redirection by your own. And don't forget to die().
 
 - Login class needs session to store a security information and the token. There is used the [Milo\Github\Storages\SessionStorage](https://github.com/milo/github-api/blob/master/src/Github/Storages/SessionStorage.php) class which is a very naive implementation. Implement your own storage by [ISessionStorage](https://github.com/milo/github-api/blob/master/src/Github/Storages/ISessionStorage.php) if you wish.
 
