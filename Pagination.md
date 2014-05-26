@@ -7,7 +7,7 @@ Pagination easily wipes out your rate limit. Using the [CachedClient](https://gi
 This is a shortcut for a `Milo\Github\Paginator` creation for `GET` requests. The method arguments are the same as for `Api::get()`.
 
 ```php
-foreach ($api->paginator('/repos/nette/di/commits', ['per_page' => 5])->limit(10) as $response) {
+foreach ($api->paginator('/repos/nette/di/commits')->limit(10) as $response) {
     var_dump($api->decode($response));
 }
 ```
@@ -19,12 +19,15 @@ Class `Milo\Github\Paginator` helps you to iterate throught the Github API. It i
 use Milo\Github;
 
 $api = new Github\Api;
-$request = $api->createRequest(Github\Http\Request::HEAD, '/repos/:owner/:repo/commits', [
-    'owner' => 'nette',
-    'repo' => 'nette',
-    'page' => 4,
-    'per_page' => 5,
-]);
+$request = $api->createRequest(
+    Github\Http\Request::HEAD,
+    '/repos/:owner/:repo/commits', [
+        'owner' => 'nette',
+        'repo' => 'nette',
+        'page' => 4,
+        'per_page' => 5,
+    ]
+);
 
 $paginator = new Github\Paginator($api, $request);
 foreach ($paginator->limit(5) as $page => $response) {
