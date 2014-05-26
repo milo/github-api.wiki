@@ -34,10 +34,13 @@ It uses [Milo\Github\Storages\ICache](https://github.com/milo/github-api/blob/ma
 $cache = new Milo\Github\Storages\FileCache('/tmp');
 $client = new Milo\Github\Http\CachedClient($cache);
 
-# Or specify wrapped client explicitly
+# Or specify inner client explicitly
 $cache = new Milo\Github\Storages\FileCache('/tmp');
-$realClient = new Milo\Github\Http\StreamClient;
-$client = new Milo\Github\Http\CachedClient($cache, $realClient);
+$innerClient = new Milo\Github\Http\StreamClient;
+$client = new Milo\Github\Http\CachedClient($cache, $innerClient);
+
+# Get the inner client
+$client->getInnerClient();
 ```
 
 # SSL certificates
