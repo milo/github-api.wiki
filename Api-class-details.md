@@ -7,6 +7,9 @@ $api = new Milo\Github\Api;
 # Set OAuth token
 $api->setToken($token);
 
+# and get OAuth token
+$api->getToken();
+
 # Set default URL parameters, handy for unauthorized access with higher rate limit
 $api->setDefaultParameters(['client_id' => '...', 'client_secret' => '...']);
 
