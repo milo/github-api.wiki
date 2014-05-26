@@ -20,8 +20,8 @@ use Milo\Github;
 
 $api = new Github\Api;
 $request = $api->createRequest(
-    Github\Http\Request::HEAD,
-    '/repos/:owner/:repo/commits', [
+    Github\Http\Request::HEAD,'/repos/:owner/:repo/commits',
+    [
         'owner' => 'nette',
         'repo' => 'nette',
         'page' => 4,
