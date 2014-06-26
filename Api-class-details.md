@@ -1,4 +1,4 @@
-[Milo\Github\Api](https://github.com/milo/github-api/blob/master/src/Github/Api.php) class constructor accepts [Milo\Github\Http\IClient](https://github.com/milo/github-api/blob/master/src/Github/Http/IClient.php) optionally. Usually you don't need it untill you use a CachedClient for example. Read about clients on another [wiki page](https://github.com/milo/github-api/wiki/HTTP-clients).
+[Milo\Github\Api](https://github.com/milo/github-api/blob/master/src/Github/Api.php) class constructor accepts [Milo\Github\Http\IClient](https://github.com/milo/github-api/blob/master/src/Github/Http/IClient.php) optionally. Usually you don't need it untill you use a CachedClient for example. Read about clients on another [page](https://github.com/milo/github-api/wiki/HTTP-clients).
 
 Most important methods of the class are `Api::delete()`, `Api::get()`, `Api::head()`, `Api::patch()`, `Api::post()` and `Api::put()`. These you need to Github API access and all of them returns [Milo\Github\Http\Response](https://github.com/milo/github-api/blob/master/src/Github/Http/Response.php). Following example shows other handy methods:
 ```php
