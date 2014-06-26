@@ -1,14 +1,14 @@
 This library brings you two (three) HTTP client implementations. [Milo\Github\Http\CurlClient](https://github.com/milo/github-api/blob/master/src/Github/Http/CurlClient.php) and [Milo\Github\Http\StreamClient](https://github.com/milo/github-api/blob/master/src/Github/Http/StreamClient.php). cURL client is used as default when cURL extension is loaded. If not, StreamClient is used.
 
 ## CurlClient
-Client uses cURL extension. You can pass [cURL options](http://php.net/manual/en/function.curl-setopt.php) to its constructor. Some of them are hard-coded in class implementation, check out the source code.
+Client uses cURL extension. You can pass [cURL options](http://php.net/manual/en/function.curl-setopt.php) to its constructor. Some of them are hard-coded in class implementation, check out the source code. The client is faster than StreamClient because it uses HTTP connection keep-alive.
 ```php
 # Without parameters
 $client = new Milo\Github\Http\CurlClient;
 
-# Set some SSL parameters
+# Set some parameters
 $client = new Milo\Github\Http\CurlClient([
-    CURLOPT_SSL_VERIFYPEER => TRUE,
+    CURLOPT_CAINFO => '/path/to/trusted-ca.pem',
     CURLOPT_CONNECTTIMEOUT => 2,
 ]);
 ```
@@ -19,9 +19,8 @@ This client uses `file_get_contents()` and HTTP context. You can pass [SSL conte
 # Without parameters
 $client = new Milo\Github\Http\StreamClient;
 
-# Set some SSL parameters
+# Set SSL parameters
 $client = new Milo\Github\Http\CurlClient([
-    'verify_peer' => TRUE,
     'cafile' => '/etc/ssl/trusted.ca.pem',
 ]);
 ```
@@ -44,9 +43,7 @@ $client->getInnerClient();
 ```
 
 # SSL certificates
-Both clients (`CurlClient` and `StreamClient`) do not check a peer CA certificate validity by default. To enable it, pass proper parameters by their constructors.
-
-(Maybe they should check it by default, but I smell problems. @milo)
+Both clients (`CurlClient` and `StreamClient`) check a peer CA certificate validity by default. Trusted CA file is [included](https://github.com/milo/github-api/blob/master/src/ca-chain.crt) in the project repository.
 
 # Debugging
 Client interface has `onRequest()` and `onResponse()` methods just for debugging purpose.
