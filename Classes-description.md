@@ -8,7 +8,7 @@ Api       - sends GET, POST, HEAD... requests, decodes JSON responses
 Paginator - helps to paginate through the responses which need it
 
 Helpers - static helpers, not so interesting in user space
-Sanity  - helper, ensures sanity object behaviour, descendant allmost of all classes
+Sanity  - helper, ensures sanity object behaviour, ancestor allmost of all classes
 ```
 
 ***
