@@ -1,2 +1,2 @@
-- add helpers for [pagination](https://developer.github.com/v3/#pagination)
 - add HTTP Base Auth support
+- automatize somehow responses decoding
