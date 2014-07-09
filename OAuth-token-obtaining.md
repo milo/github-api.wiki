@@ -28,7 +28,7 @@ use Milo\Github;
 
 session_start();
 
-$config = new Github\OAuth\Config($clientId, $clientSecret, ['user', 'repo']);
+$config = new Github\OAuth\Configuration($clientId, $clientSecret, ['user', 'repo']);
 $storage = new Github\Storages\SessionStorage;  # default naive implementation
 $login = new Github\OAuth\Login($config, $storage);
 
