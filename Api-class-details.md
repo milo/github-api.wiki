@@ -44,10 +44,10 @@ $gist = [
         ],
     ],
 ];
-$response = $api->post('/gists', $gists);
+$response = $api->post('/gists', $gist);
 
 # But
-$json = json_encode($gists);
+$json = json_encode($gist);
 $response = $api->post('/gists', $json, [], ['Content-Type' => 'application/json']);
 ```
 
