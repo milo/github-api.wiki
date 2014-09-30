@@ -20,7 +20,7 @@ This client uses `file_get_contents()` and HTTP context. You can pass [SSL conte
 $client = new Milo\Github\Http\StreamClient;
 
 # Set SSL parameters
-$client = new Milo\Github\Http\CurlClient([
+$client = new Milo\Github\Http\StreamClient([
     'cafile' => '/etc/ssl/trusted.ca.pem',
 ]);
 ```
