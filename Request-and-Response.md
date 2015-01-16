@@ -24,7 +24,7 @@ $request->getMethod();   # POST
 $request->getUrl();      # http://example.com/sniff
 $request->hasHeader('CONTENT-type');                      # TRUE
 $request->getHeader('Accept-Encoding', 'default/value');  # default/value
-$request->getHeadere();  # ['content-type' => 'application/json']
+$request->getHeaders();  # ['content-type' => 'application/json']
 $request->getContent();  # ...
 
 $request->addHeader('Content-Type', 'text/html');  # does nothing
