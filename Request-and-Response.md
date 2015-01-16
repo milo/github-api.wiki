@@ -18,7 +18,7 @@ $headers = [
 ];
 $content = json_encode($_SERVER);
 
-$request = new Http\Request($methods, $url, $headers, $content);
+$request = new Http\Request($method, $url, $headers, $content);
 
 $request->getMethod();   # POST
 $request->getUrl();      # http://example.com/sniff
