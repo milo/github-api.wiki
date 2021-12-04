@@ -8,12 +8,12 @@ Api       - sends GET, POST, HEAD... requests, decodes JSON responses
 Paginator - helps to paginate through the responses which need it
 
 Helpers - static helpers, not so interesting in user space
-Sanity  - helper, ensures sanity object behaviour, allmost of all classes ancestor
+Strict  - helper, ensures sanity object behaviour, allmost all classes uses it
 ```
 
 ***
 
-**`Milo\Github\Http`** - things for HTTP communication with Github API
+**`Milo\Github\Http`** - things for HTTP communication with GitHub API
 ```
 IClient        - interface of HTTP clients
 AbstractClient - common functionality for a stream and cURL clients (abstract)
