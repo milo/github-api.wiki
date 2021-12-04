@@ -1,6 +1,6 @@
 [Milo\Github\Api](https://github.com/milo/github-api/blob/master/src/Github/Api.php) class constructor accepts [Milo\Github\Http\IClient](https://github.com/milo/github-api/blob/master/src/Github/Http/IClient.php) optionally. Usually you don't need it untill you use a CachedClient for example. Read about clients on another [page](https://github.com/milo/github-api/wiki/HTTP-clients).
 
-Most important methods of the class are `Api::delete()`, `Api::get()`, `Api::head()`, `Api::patch()`, `Api::post()` and `Api::put()`. These you need to Github API access and all of them returns [Milo\Github\Http\Response](https://github.com/milo/github-api/blob/master/src/Github/Http/Response.php). Following example shows other handy methods:
+Most important methods of the class are `Api::delete()`, `Api::get()`, `Api::head()`, `Api::patch()`, `Api::post()` and `Api::put()`. These you need to GitHub API access and all of them returns [Milo\Github\Http\Response](https://github.com/milo/github-api/blob/master/src/Github/Http/Response.php). Following example shows other handy methods:
 ```php
 $api = new Milo\Github\Api;
 
@@ -34,7 +34,7 @@ If you pass an array or an object to `Api::patch()`, `Api::post()`, `Api::put()`
 ```php
 $gist = [
     'description' => 'API test',
-    'private' => TRUE,
+    'private' => true,
     'files' => [
         'test1.txt' => [
             'content' => 'This is a milo/github-api test ' . time(),
@@ -66,16 +66,25 @@ $api->decode($response, [200, 201]);
 ```
 
 # URL parameters substitution
-Github API documentation page uses URL path with parameters like `:repo` or `:owner`. You can use it. All parameters are poped from `$parameters` argument and replaced in URL. The rest is used in URL query.
+GitHub API documentation page uses URL templates like `{repo}` or `{owner}`. You can use it. All parameters are poped from `$parameters` argument and replaced in URL. The rest is used in URL query.
 ```php
 # URL will be /users/milo/repos?type=owner
-$response = $api->get('/users/:user/repos', [
+$response = $api->get('/users/{user}/repos', [
     'user' => 'milo',
     'type' => 'owner'
 ]);
 
 # The same without substitution
 $response = $api->get('/users/milo/repos', [
+    'type' => 'owner'
+]);
+```
+
+The documentation used to use URL parameters like `:repo` or `:owner`. You can use it too.
+```php
+# URL will be /users/milo/repos?type=owner
+$response = $api->get('/users/:user/repos', [
+    'user' => 'milo',
     'type' => 'owner'
 ]);
 ```
