@@ -3,25 +3,25 @@ Sending an OAuth token withing a request is one of the authentication ways. If y
 $token = new Milo\Github\OAuth\Token('.s.e.c.r.e.t.');
 ```
 
-Following chapter describes a token obtaining by [web flow](https://developer.github.com/v3/oauth/#web-application-flow).
+Following chapter describes a token obtaining by [OAuth web flow](https://docs.github.com/en/developers/apps/building-oauth-apps).
 
 ## Obtain token by web flow
 Class [Milo\Github\OAuth\Login](https://github.com/milo/github-api/blob/master/src/Github/OAuth/Login.php) helps you. Workflow to obtain the token in a short:
 
-1. you redirect user to Github web page
+1. you redirect user to GitHub web page
 2. user allows access for your application
-3. after agree-click, user is redirected back to your application with code in URL
-4. you get the code and send POST request to obtain the token
+3. after agree-click, user is redirected back to your application with a code in URL
+4. you get the code and send a POST request to obtain a token
 5. you have the token
 
-Let's obtain the token. At first, register your application at Github web site:
+Let's obtain the token. At first, register your application at GitHub web site:
 ```
 Account Settings
-    -> Applications
-        -> Developer applications
-            (Register new application)
+    -> Developer settings
+        -> OAuth Apps
+            (New OAuth App)
 ```
-There you get a `$clientId` and `$clientSecret` which you will need. Read about [token scopes](https://developer.github.com/v3/oauth/#scopes) and let's code:
+There you get a `$clientId` and `$clientSecret` which you will need. Read about [token scopes](https://docs.github.com/en/developers/apps/building-oauth-apps/scopes-for-oauth-apps) and let's code:
 
 ```php
 use Milo\Github;
@@ -54,11 +54,11 @@ if ($login->hasToken()) {
 
 Example should be pretty straightforward but few notes:
 
-- `Login::askPermissions()` performs the HTTP redirection and dies. If you wish, pass a callback as 2nd arguments and make redirection by your own. And don't forget to die().
+- `Login::askPermissions()` performs the HTTP redirection and dies. If you wish, pass a callback as a 2nd argument and make redirection by your own. And don't forget to die().
 
 - Login class needs session to store a security information and the token. There is used the [Milo\Github\Storages\SessionStorage](https://github.com/milo/github-api/blob/master/src/Github/Storages/SessionStorage.php) class which is a very naive implementation. Implement your own storage by [ISessionStorage](https://github.com/milo/github-api/blob/master/src/Github/Storages/ISessionStorage.php) if you wish.
 
-- The token is stored in session storage. Drop it by `Login::dropToken()` if you wish.
+- The token is stored in a session storage. Drop it by `Login::dropToken()` if you wish.
 
 ## Token usage
 Once you have a token, pass it to API. It will be used every Github API request.
