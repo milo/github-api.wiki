@@ -1,11 +1,11 @@
-This library helps you to access Github API. It is quite low-level library. All data are returned in the same raw form as Github describes them at [documentation page](https://developer.github.com/v3/). None envelope classes.
+This library helps you to access GitHub REST API. It is quite low-level library. All data are returned in the same raw form as GitHub describes them at [documentation page](https://docs.github.com/en/rest). None envelope classes.
 
 So what the library does? It helps you to:
 - obtain OAuth token
 - define/read HTTP headers in a sane way
 - encode/decode JSON data
 - observe incoming and outgoing HTTP activity
-- cache requests to save the [rate-limit](https://developer.github.com/v3/#rate-limiting)
+- cache requests to save the [rate-limit](https://docs.github.com/en/rest/reference/rate-limit)
 
 ## Basic usage
 The heard of the library is the [Milo\Github\Api](https://github.com/milo/github-api/blob/master/src/Github/Api.php) class. Within this class you access the API by `GET`, `POST`, `HEAD`, `PUT` ... HTTP methods.
