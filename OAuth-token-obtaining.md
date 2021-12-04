@@ -61,7 +61,7 @@ Example should be pretty straightforward but few notes:
 - The token is stored in a session storage. Drop it by `Login::dropToken()` if you wish.
 
 ## Token usage
-Once you have a token, pass it to API. It will be used every Github API request.
+Once you have a token, pass it to API. It will be used every GitHub API request.
 ```php
 $api = new Milo\Github\Api;
 $api->setToken($token);
